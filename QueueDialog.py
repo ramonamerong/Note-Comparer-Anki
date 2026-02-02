@@ -12,7 +12,7 @@ from aqt import mw
 from aqt.utils import showInfo
 
 #Import all of the Qt GUI library
-from aqt.qt import *
+from aqt.qt import QComboBox, QDialog, QHeaderView, QLabel, QLineEdit, QMessageBox, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout, Qt
 
 #Import local .py modules
 from . import Utils
@@ -40,7 +40,7 @@ class QueueDialog(QDialog):
             If you want to change the action for all duplicates in a group at once, close this window, select the appropiate action from the dropdown menu        
             and reopen this window by pressing 'show duplicates'. If you hover over a duplicate note you will be able to see all of its fields.
             Some notes are marked as duplicates multiple times and all of the set actions will therefore be performed upon it.''', self)
-        self.intro.setAlignment(Qt.AlignCenter)
+        self.intro.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.layout.addWidget(self.intro)
         
         #Add a table widget to display the queue
@@ -80,9 +80,9 @@ class QueueDialog(QDialog):
 
         #Resize the columns
         for groupIndex in range(self.Comparer.groupNum):
-            self.queueTable.horizontalHeader().setSectionResizeMode(0 + groupIndex*3, QHeaderView.Stretch)
-            self.queueTable.horizontalHeader().setSectionResizeMode(1 + groupIndex*3, QHeaderView.Fixed)
-            self.queueTable.horizontalHeader().setSectionResizeMode(2 + groupIndex*3, QHeaderView.Fixed)
+            self.queueTable.horizontalHeader().setSectionResizeMode(0 + groupIndex*3, QHeaderView.ResizeMode.Stretch)
+            self.queueTable.horizontalHeader().setSectionResizeMode(1 + groupIndex*3, QHeaderView.ResizeMode.Fixed)
+            self.queueTable.horizontalHeader().setSectionResizeMode(2 + groupIndex*3, QHeaderView.ResizeMode.Fixed)
             self.queueTable.horizontalHeader().resizeSection(1 + groupIndex*3, 105)
             self.queueTable.horizontalHeader().resizeSection(2 + groupIndex*3, 105)
 
@@ -208,15 +208,15 @@ class QueueDialog(QDialog):
     #Method to ask for conformation for performing the actions by creating a message box
     def askConfirmation(self):
         msg = QMessageBox()
-        msg.setIcon(QMessageBox.Question)
+        msg.setIcon(QMessageBox.Icon.Question)
         msg.setText("All actions have been set and are ready to be performed.")
         msg.setInformativeText("Are you sure you want to perform the set actions on the notes?")
         msg.setWindowTitle("Confirmation")
-        msg.setStandardButtons(QMessageBox.Ok | QMessageBox.Cancel)
+        msg.setStandardButtons(QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel)
         res = msg.exec()
 
         #When the user agrees, close the current window
         #and perform the actions
-        if res == QMessageBox.Ok:
+        if res == QMessageBox.StandardButton.Ok:
             self.accept()
             self.Comparer.performActions(self.maxRows)

@@ -38,7 +38,7 @@ class GroupWindowLayout(QVBoxLayout):
         #Create and add widgets to this layout group window
         self.groupNum = self.groupIndex + 1
         self.title = QLabel(f"<b>Group {self.groupNum} (G{self.groupNum})</b>", parent)
-        self.title.setAlignment(Qt.AlignCenter)
+        self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.addWidget(self.title)
 
         #Add widget to select group type and link trigger method
@@ -77,7 +77,7 @@ class GroupWindowLayout(QVBoxLayout):
         #Add widget with autocompleter to enter a tag for the duplicate action
         self.tagBox = QLineEdit(parent)
         completer = QCompleter(self.group.fieldInfo['Tags'].keys(), parent)
-        completer.setCaseSensitivity(Qt.CaseInsensitive)
+        completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
         self.tagBox.setCompleter(completer)
         self.tagBox.setPlaceholderText('Enter an existing tag or a new one.')
         self.addWidget(self.tagBox)
